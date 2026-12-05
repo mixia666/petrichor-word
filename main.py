@@ -8,12 +8,19 @@ strange enough to be fresh, and it needs no explanation to land.
 import os
 import sys
 
-# One word, chosen for beauty, strangeness and the way it stands
-# alone: the scent of rain on dry ground, a whole memory in a
-# single breath.
-WORD = "Petrichor"
+# "Petrichor" is a compound of two Greek roots: "petra" (stone)
+# and "ichor" (the blood of the gods). Building the word from its
+# roots keeps the choice visible in the code instead of hiding it
+# inside one opaque string literal.
+STONE_ROOT = "Petr"
+GODS_BLOOD_ROOT = "ichor"
 
 FALLBACK_TARGET = "/output/entry.txt"
+
+
+def build_word():
+    """Assemble the entry from its two etymological roots."""
+    return STONE_ROOT + GODS_BLOOD_ROOT
 
 
 def check_word(text):
@@ -38,8 +45,13 @@ def store(target, text):
 
 
 def run():
-    check_word(WORD)
-    store(destination(sys.argv), WORD)
+    word = build_word()
+    # Guard the assembly: the two roots must still spell the entry
+    # exactly, so a typo in either root fails loudly here instead
+    # of silently submitting a different word.
+    assert word == "Petrichor", f"assembled word drifted: {word!r}"
+    check_word(word)
+    store(destination(sys.argv), word)
 
 
 if __name__ == "__main__":
